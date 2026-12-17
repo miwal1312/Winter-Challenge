@@ -14,6 +14,7 @@
     --accent: #f59e0b;
     --blue: #3b82f6;
     --purple: #8b5cf6;
+    --rose: #ec4899;
     --danger: #ef4444;
     --text: #f8fafc;
     --muted: #94a3b8;
@@ -98,6 +99,20 @@
   .btn-ghost { background: var(--card-light); color: var(--text); border: 1px solid var(--border); }
   .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 9px; }
 
+  /* Mode Switcher */
+  .mode-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    background: #0b1120; padding: 5px; border-radius: 14px;
+    border: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .mode-btn {
+    background: transparent; border: none; color: var(--muted);
+    padding: 10px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 800;
+    cursor: pointer; transition: all 0.15s ease; text-align: center;
+  }
+  .mode-btn.active.std { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
+  .mode-btn.active.fit { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.5); }
+
   /* Quick Plan Grid */
   .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
   .plan-box {
@@ -115,8 +130,16 @@
   .chip {
     background: var(--card-light); border: 1px solid var(--border); color: var(--text);
     padding: 7px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    transition: opacity 0.15s ease, background 0.15s ease;
   }
   .chip.active { background: rgba(16, 185, 129, 0.18); border-color: var(--primary); color: #6ee7b7; }
+  .chip:disabled, .chip.disabled-chip {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: #141d2e;
+    border-color: #243044;
+    color: #64748b;
+  }
 
   /* Workout Preview List */
   .wo-item {
@@ -129,13 +152,15 @@
     display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: var(--primary); flex-shrink: 0;
   }
   .wo-title { font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wo-cat { font-size: 0.72rem; color: var(--muted); }
+  .wo-cat { font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
 
   /* Tags */
   .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; }
   .tag-bm { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
   .tag-iso { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
   .tag-plyo { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+  .tag-fit { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
+  .tag-new { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
 
   /* Exercise Catalog Grid */
   .ex-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -151,11 +176,12 @@
   }
   .ex-vis svg { width: 100%; height: 100%; max-width: 260px; }
   .ex-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .ex-name { font-size: 0.96rem; font-weight: 800; margin: 4px 0; }
+  .ex-name { font-size: 0.96rem; font-weight: 800; margin: 4px 0 2px; }
+  .ex-subname { font-size: 0.7rem; color: var(--muted); margin-bottom: 6px; }
   .ex-desc { font-size: 0.8rem; color: #cbd5e1; margin-bottom: 8px; }
   .ex-tip { font-size: 0.75rem; background: rgba(16, 185, 129, 0.1); border-left: 3px solid var(--primary); padding: 6px 8px; border-radius: 4px; color: #a7f3d0; margin-bottom: 10px; }
 
-  /* Ball Mastery 3-Step Strip */
+  /* 3-Step Strip */
   .bm-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 10px; }
   .bm-step { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 5px 6px; font-size: 0.68rem; color: #e2e8f0; }
   .bm-step b { color: #60a5fa; display: block; font-size: 0.66rem; }
@@ -179,7 +205,7 @@
 
   .timer-stage {
     background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-    padding: 14px; text-align: center; my-auto;
+    padding: 14px; text-align: center;
   }
   .timer-svg-box { height: 185px; display: flex; align-items: center; justify-content: center; background: #0b1120; border-radius: 14px; margin-bottom: 10px; }
   .timer-svg-box svg { width: 100%; height: 100%; max-width: 280px; }
@@ -260,7 +286,7 @@
       <div class="brand-badge">⚽</div>
       <div>
         <h1>Winter-Challenge ME-Sport</h1>
-        <p>Heimtraining • Ball Mastery • Speed • Stabilität</p>
+        <p>Heimtraining • Ball Mastery • Speed • Stabilität • Fitness</p>
       </div>
     </div>
     <div class="streak-pill" id="streakBadge">🔥 0 Einheiten</div>
@@ -278,7 +304,16 @@
   <!-- TAB 1: WORKOUT GENERATOR -->
   <section id="tab-workout" class="section active">
     <h2>Dein Wohnzimmer-Workout</h2>
-    <p class="sub">Wähle einen Schnellstart-Plan oder stelle dir Dauer, Intervalle und Schwerpunkte selbst zusammen.</p>
+    <p class="sub">Wähle zwischen Standard-Modus (ohne Fitness Übungen) und Fitness & Pro-Modus (mit 18 neuen Übungen).</p>
+
+    <div class="mode-switch">
+      <button class="mode-btn std active" id="modeStdBtn" onclick="setMode('std')">
+        ⚽ Standard-Modus<br><span style="font-size:0.68rem; font-weight:600; opacity:0.85;">ohne Fitness Übungen</span>
+      </button>
+      <button class="mode-btn fit" id="modeFitBtn" onclick="setMode('fit')">
+        🔥 Fitness & Pro-Modus<br><span style="font-size:0.68rem; font-weight:600; opacity:0.85;">Alle 48 Übungen inkl. 18 Neuheiten</span>
+      </button>
+    </div>
 
     <div class="plan-grid">
       <div class="plan-box selected" onclick="selectPreset(10, 30, 15, this)">
@@ -319,11 +354,12 @@
       </div>
 
       <div class="config-group" style="margin-bottom:0;">
-        <span class="config-label">3. Schwerpunkte (1, 2 oder alle 3 wählen)</span>
+        <span class="config-label">3. Schwerpunkte (1 oder mehrere wählen)</span>
         <div class="chip-row" id="catChips">
           <button class="chip active" data-cat="bm" onclick="toggleCat('bm', this)">⚽ Ball Mastery</button>
           <button class="chip active" data-cat="iso" onclick="toggleCat('iso', this)">🛡️ Isometrie & Kraft</button>
           <button class="chip active" data-cat="plyo" onclick="toggleCat('plyo', this)">⚡ Plyometrie & Speed</button>
+          <button class="chip disabled-chip" id="fitCatChip" data-cat="fit" disabled onclick="toggleCat('fit', this)">🔥 Fitness & Athletik</button>
         </div>
       </div>
     </div>
@@ -332,7 +368,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div>
           <strong style="font-size:0.95rem;">Dein Trainingsplan</strong>
-          <div style="font-size:0.75rem; color:var(--muted);" id="planSummaryText">13 Runden • 30s Action / 15s Pause</div>
+          <div style="font-size:0.75rem; color:var(--muted);" id="planSummaryText">13 Übungen • 30s Action / 15s Pause</div>
         </div>
         <button class="btn btn-ghost btn-sm" onclick="buildWorkout()">🎲 Neu mischen</button>
       </div>
@@ -345,14 +381,16 @@
 
   <!-- TAB 2: ÜBUNGSKATALOG -->
   <section id="tab-catalog" class="section">
-    <h2>Übungskatalog (30 Übungen)</h2>
-    <p class="sub">Alle Übungen sind wohnzimmertauglich. Nutze den Test-Timer oder schau dir das Video-Beispiel an.</p>
+    <h2>Übungskatalog (48 Übungen)</h2>
+    <p class="sub">Alle Übungen mit kindgerechter Erklärung, 3-Schritt-Ablauf, passender Illustration, Test-Timer und Video-Suche.</p>
 
-    <div class="chip-row" style="margin-bottom:14px;">
-      <button class="chip active" onclick="filterCatalog('all', this)">Alle (30)</button>
+    <div class="chip-row" style="margin-bottom:14px;" id="catalogFilterRow">
+      <button class="chip active" onclick="filterCatalog('all', this)">Alle (48)</button>
+      <button class="chip" onclick="filterCatalog('new', this)">✨ Neu dabei (18)</button>
       <button class="chip" onclick="filterCatalog('bm', this)">⚽ Ball Mastery (10)</button>
-      <button class="chip" onclick="filterCatalog('iso', this)">🛡️ Isometrie & Kraft (9)</button>
-      <button class="chip" onclick="filterCatalog('plyo', this)">⚡ Plyometrie & Speed (11)</button>
+      <button class="chip" onclick="filterCatalog('iso', this)">🛡️ Isometrie (11)</button>
+      <button class="chip" onclick="filterCatalog('plyo', this)">⚡ Plyometrie (14)</button>
+      <button class="chip" onclick="filterCatalog('fit', this)">🔥 Fitness & Athletik (13)</button>
     </div>
 
     <div class="ex-grid" id="catalogGrid"></div>
@@ -361,7 +399,7 @@
   <!-- TAB 3: RÄNGE & STATS -->
   <section id="tab-ranks" class="section">
     <h2>Dein Rang & Kabinen-Status</h2>
-    <p class="sub">Sammle mit jedem absolvierten Workout XP und steige bis zum Ballon d'Or auf!</p>
+    <p class="sub">Sammle mit jedem absolvierten Workout XP und steige bis zu „Fitter als deine Trainer in ihrer Prime“ auf!</p>
 
     <div class="card" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; text-align:center;">
       <div>
@@ -387,8 +425,13 @@
     <p class="sub">Warum genau diese Übungen dich auf dem Platz schneller, stabiler und ballsicherer machen.</p>
 
     <div class="card">
+      <h3 style="font-size:0.98rem; color:#f9a8d4; margin-bottom:6px;">🔥 Standard vs. Fitness & Pro-Modus</h3>
+      <p style="font-size:0.84rem; color:#cbd5e1;">Im <b>Standard-Modus (ohne Fitness Übungen)</b> trainierst du die vertrauten 30 Übungen aus dem Training. Im <b>Fitness & Pro-Modus</b> kommen 18 neue Übungen (z. B. Wand-Sprints, Figure-4 Hold, Kopenhagen-Stütz, Hock-Knie-zum-gegenüberliegenden-Ellbogen oder Hocksprünge mit 10 Mini-Hüpfern) dazu!</p>
+    </div>
+
+    <div class="card">
       <h3 style="font-size:0.98rem; color:#34d399; margin-bottom:6px;">🥷 Regel 1: Lande leise wie ein Ninja!</h3>
-      <p style="font-size:0.84rem; color:#cbd5e1;">Bei allen Sprüngen (Pogos, Kniebeugensprünge, Skater) gilt: Lande weich auf dem Vorderfuß/Ballen, ohne zu trampeln. Das schützt deine Knie und Sprunggelenke – und freut die Nachbarn unter euch!</p>
+      <p style="font-size:0.84rem; color:#cbd5e1;">Bei allen Sprüngen (Pogos, Hocksprünge, Squat-Split-Jumps, Skater) gilt: Lande weich auf dem Vorderfuß/Ballen, ohne zu trampeln. Das schützt deine Knie und Sprunggelenke – und freut die Nachbarn unter euch!</p>
     </div>
 
     <div class="card">
@@ -397,13 +440,8 @@
     </div>
 
     <div class="card">
-      <h3 style="font-size:0.98rem; color:#c4b5fd; margin-bottom:6px;">🛡️ Regel 3: Warum Isometrie in eurem Alter Gold wert ist</h3>
-      <p style="font-size:0.84rem; color:#cbd5e1;">In der D-Jugend wächst der Körper oft schnell. Statische Halteübungen (Wandsitz, Ausfallschritt-Hold, Standwaage) machen Sehnen und Sprunggelenke extrem belastbar und beugen Knieproblemen vor.</p>
-    </div>
-
-    <div class="card">
-      <h3 style="font-size:0.98rem; color:#fcd34d; margin-bottom:6px;">⚡ Regel 4: Qualität vor Hektik</h3>
-      <p style="font-size:0.84rem; color:#cbd5e1;">Lieber 20 Sekunden sauber und explosiv mit stabiler Knieachse als 40 Sekunden unsauber. Bei einbeinigen Übungen meldet sich der Timer zur Halbzeit automatisch zum Seitenwechsel.</p>
+      <h3 style="font-size:0.98rem; color:#c4b5fd; margin-bottom:6px;">🛡️ Regel 3: Hüfte & Rumpf = Turbo für Tempo und Zweikampf</h3>
+      <p style="font-size:0.84rem; color:#cbd5e1;">Bewegliche Hüften (90/90, Figure-4 Hold) und starke Rumpf-/Gesäßmuskeln (Glute Bridge, Copenhagen Plank) machen deinen Schritt länger und verhindern typische Wachstums-Zipperlein.</p>
     </div>
   </section>
 </main>
@@ -422,7 +460,7 @@
     <div class="timer-clock" id="timerClock">05</div>
     <div class="timer-ex-title" id="timerExTitle">Pogo Jumps</div>
     <div class="timer-ex-cue" id="timerExCue">Kurze, federnde Sprünge aus dem Sprunggelenk.</div>
-    <div class="switch-alert" id="switchAlert">🔄 SEITENWECHSEL! Jetzt das andere Bein!</div>
+    <div class="switch-alert" id="switchAlert">🔄 SEITENWECHSEL! Jetzt das andere Bein / andere Seite!</div>
   </div>
 
   <div>
@@ -454,357 +492,463 @@
 </nav>
 
 <script>
-// ==================== DATENBANK: 30 ÜBUNGEN ====================
+// ==================== DATENBANK: 48 ÜBUNGEN (30 STANDARD + 18 NEU) ====================
 const EXERCISES = [
   // --- BALL MASTERY (10) ---
   {
-    id: 'bm_croqueta',
-    cat: 'bm',
-    name: 'La Croqueta (Iniesta-Move)',
+    id: 'bm_croqueta', cat: 'bm', isNew: false,
+    name: 'La Croqueta (Iniesta-Move)', subname: 'Ball Mastery • Beidfüßig',
     unilateral: false,
     desc: 'Spiele den Ball blitzschnell mit der Innenseite von einem Fuß auf den anderen hin und her.',
     tip: 'Knie leicht gebeugt, Körperschwerpunkt tief – wie Andrés Iniesta oder Jamal Musiala im engen Dribbling.',
     steps: ['1. Rechte Innenseite', '2. Quer nach links', '3. Linke Innenseite'],
-    yt: 'La+Croqueta+Football+Ball+Mastery+Drill',
-    svgType: 'bm_croqueta'
+    yt: 'La+Croqueta+Football+Ball+Mastery+Drill', svgType: 'bm_croqueta'
   },
   {
-    id: 'bm_vcut_in',
-    cat: 'bm',
-    name: 'V-Cut (Innenseite)',
+    id: 'bm_vcut_in', cat: 'bm', isNew: false,
+    name: 'V-Cut (Innenseite)', subname: 'Ball Mastery • Richtungswechsel',
     unilateral: false,
     desc: 'Ziehe den Ball mit der Sohle nach hinten und drücke ihn mit der Innenseite desselben Fußes schräg nach vorne (V-Form).',
     tip: 'Öffne die Hüfte beim Wegdrücken und wechsle danach direkt auf den anderen Fuß.',
     steps: ['1. Sohle zurückziehen', '2. Hüfte öffnen', '3. Innenseite schräg vor'],
-    yt: 'V+Cut+Inside+Foot+Ball+Mastery',
-    svgType: 'bm_vcut'
+    yt: 'V+Cut+Inside+Foot+Ball+Mastery', svgType: 'bm_vcut'
   },
   {
-    id: 'bm_vcut_out',
-    cat: 'bm',
-    name: 'V-Cut mit dem Außenrist',
+    id: 'bm_vcut_out', cat: 'bm', isNew: false,
+    name: 'V-Cut mit dem Außenrist', subname: 'Ball Mastery • Außenrist-Finte',
     unilateral: false,
     desc: 'Ziehe den Ball mit der Sohle schräg nach hinten und schiebe ihn sofort mit dem Außenrist desselben Fußes scharf zur Seite weg.',
     tip: 'Perfekt für schnelle Richtungswechsel am Gegenspieler vorbei – explosiver erster Kontakt mit dem Außenrist!',
     steps: ['1. Sohle zurückziehen', '2. Fußspitze eindrehen', '3. Außenrist schräg vor'],
-    yt: 'Outside+Foot+V+Cut+Ball+Mastery+Drill',
-    svgType: 'bm_vcut_out'
+    yt: 'Outside+Foot+V+Cut+Ball+Mastery+Drill', svgType: 'bm_vcut_out'
   },
   {
-    id: 'bm_pull_instep',
-    cat: 'bm',
-    name: 'Sohlen-Zug & Spann-Push',
+    id: 'bm_pull_instep', cat: 'bm', isNew: false,
+    name: 'Sohlen-Zug & Spann-Push', subname: 'Ball Mastery • Einbeinig',
     unilateral: true,
     desc: 'Ziehe den Ball mit der Sohle zurück und schiebe ihn direkt mit dem Spann (Schnürsenkel) desselben Fußes kontrolliert wieder vor.',
     tip: 'Sauberer Rhythmus: Zurückziehen – Spann vor! Zur Halbzeit auf den schwachen Fuß wechseln.',
     steps: ['1. Sohle zieht zurück', '2. Fuß absenken', '3. Spann schiebt vor'],
-    yt: 'Sole+Pull+Instep+Push+Ball+Mastery+Soccer',
-    svgType: 'bm_pushpull'
+    yt: 'Sole+Pull+Instep+Push+Ball+Mastery+Soccer', svgType: 'bm_pushpull'
   },
   {
-    id: 'bm_ldrag',
-    cat: 'bm',
-    name: 'L-Drag (Behind the Standing Leg)',
+    id: 'bm_ldrag', cat: 'bm', isNew: false,
+    name: 'L-Drag (Behind the Standing Leg)', subname: 'Ball Mastery • Finte',
     unilateral: false,
     desc: 'Ziehe den Ball mit der Sohle nach hinten und schiebe ihn hinter deinem Standbein im 90°-Winkel zur anderen Seite.',
     tip: 'Das Standbein macht einen kleinen Hüpfer nach vorne, damit hinter dem Bein Platz für den Ball entsteht.',
     steps: ['1. Sohle nach hinten', '2. Standbein hüpft vor', '3. Quer hinter Standbein'],
-    yt: 'L+Drag+Ball+Mastery+Football+Tutorial',
-    svgType: 'bm_ldrag'
+    yt: 'L+Drag+Ball+Mastery+Football+Tutorial', svgType: 'bm_ldrag'
   },
   {
-    id: 'bm_toetaps',
-    cat: 'bm',
-    name: 'Toe Taps (Sohlentippen)',
+    id: 'bm_toetaps', cat: 'bm', isNew: false,
+    name: 'Toe Taps (Sohlentippen)', subname: 'Ball Mastery • Tempo',
     unilateral: false,
     desc: 'Tippe im schnellen Wechsel mit dem linken und rechten Fußballen leicht oben auf den Ball.',
     tip: 'Nicht auf dem Ball abstützen! Arme aktiv mitnehmen wie beim Sprinten und Blick nach vorne.',
     steps: ['1. Links tippt oben', '2. Kurzer Sprungwechsel', '3. Rechts tippt oben'],
-    yt: 'Soccer+Toe+Taps+Ball+Mastery+Drill',
-    svgType: 'bm_toetaps'
+    yt: 'Soccer+Toe+Taps+Ball+Mastery+Drill', svgType: 'bm_toetaps'
   },
   {
-    id: 'bm_inout',
-    cat: 'bm',
-    name: 'Inside-Outside (Einbeinig)',
+    id: 'bm_inout', cat: 'bm', isNew: false,
+    name: 'Inside-Outside (Einbeinig)', subname: 'Ball Mastery • Einbeinig',
     unilateral: true,
     desc: 'Führe den Ball nur mit einem Fuß im schnellen Wechsel mit der Innenseite und dem Außenrist hin und her.',
     tip: 'Bei jedem Ballkontakt leicht auf dem Standbein mithüpfen. Halbzeit = Fußwechsel!',
     steps: ['1. Außenrist nach außen', '2. Innenseite nach innen', '3. Schneller Rhythmus'],
-    yt: 'Inside+Outside+Single+Foot+Ball+Mastery',
-    svgType: 'bm_croqueta'
+    yt: 'Inside+Outside+Single+Foot+Ball+Mastery', svgType: 'bm_croqueta'
   },
   {
-    id: 'bm_soleroll',
-    cat: 'bm',
-    name: 'Sole Rolls (Sohlenroller)',
+    id: 'bm_soleroll', cat: 'bm', isNew: false,
+    name: 'Sole Rolls (Sohlenroller)', subname: 'Ball Mastery • Seitwärts',
     unilateral: false,
     desc: 'Rolle den Ball mit der Fußsohle quer über deinen Körper und stoppe ihn mit der Innenseite des anderen Fußes.',
     tip: 'Flüssige Seitwärtsbewegung auf dem Vorderfuß – super für enge Situationen im Mittelfeld.',
     steps: ['1. Sohle rollt quer', '2. Andere Innenseite stoppt', '3. Sofort zurückrollen'],
-    yt: 'Sole+Rolls+Ball+Mastery+Soccer+Drill',
-    svgType: 'bm_croqueta'
+    yt: 'Sole+Rolls+Ball+Mastery+Soccer+Drill', svgType: 'bm_croqueta'
   },
   {
-    id: 'bm_elastico',
-    cat: 'bm',
-    name: 'Mini-Elastico (Flip-Flap)',
+    id: 'bm_elastico', cat: 'bm', isNew: false,
+    name: 'Mini-Elastico (Flip-Flap)', subname: 'Ball Mastery • Trick',
     unilateral: true,
     desc: 'Täusche mit dem Außenrist nach außen an und ziehe den Ball in einer flüssigen Bewegung mit der Innenseite nach innen.',
     tip: 'Der Klassiker von Ronaldinho & Neymar: Erst im Stand sauber üben, dann Tempo steigern.',
     steps: ['1. Außenrist nach außen', '2. Fußgelenk schnappt um', '3. Innenseite zieht innen'],
-    yt: 'Elastico+Flip+Flap+Ball+Mastery+Tutorial',
-    svgType: 'bm_vcut_out'
+    yt: 'Elastico+Flip+Flap+Ball+Mastery+Tutorial', svgType: 'bm_vcut_out'
   },
   {
-    id: 'bm_360spin',
-    cat: 'bm',
-    name: '360° Sole Spin (Ball-Kreisel)',
+    id: 'bm_360spin', cat: 'bm', isNew: false,
+    name: '360° Sole Spin (Ball-Kreisel)', subname: 'Ball Mastery • Körperkontrolle',
     unilateral: true,
     desc: 'Drehe dich mit kurzen Sohlenziehern um 360 Grad um die eigene Achse, während der Ball immer unter deiner Sohle bleibt.',
     tip: 'Blick nach dem Drehen sofort wieder aufrichten – ideal, um Gegner abzuschütteln.',
     steps: ['1. Sohle auf den Ball', '2. Kleine Schritte drehen', '3. Ball bleibt am Fuß'],
-    yt: '360+Sole+Spin+Ball+Mastery+Drill',
-    svgType: 'bm_spin'
+    yt: '360+Sole+Spin+Ball+Mastery+Drill', svgType: 'bm_spin'
   },
 
-  // --- ISOMETRIE & KRAFT (9) ---
+  // --- ISOMETRIE & KRAFT (11: 9 Standard + 2 Neu) ---
   {
-    id: 'iso_lunge_calf',
-    cat: 'iso',
-    name: 'Ausfallschritt-Hold + Ferse hoch',
+    id: 'iso_lunge_calf', cat: 'iso', isNew: false,
+    name: 'Ausfallschritt-Hold + Ferse hoch', subname: 'Isometrie • Beinseite wechseln',
     unilateral: true,
     desc: 'Gehe tief in den Ausfallschritt, hebe beim vorderen Fuß die Ferse hoch (du stehst auf dem Fußballen) und halte diese Position.',
     tip: 'Brennt ordentlich in Wade und Oberschenkel! Oberkörper bleibt aufrecht. Halbzeit = Beinwechsel.',
     steps: ['1. Tiefer Ausfallschritt', '2. Vordere Ferse hoch', '3. Stabil halten'],
-    yt: 'Isometric+Split+Squat+Heel+Raise+Hold',
-    svgType: 'ath_lunge_heel'
+    yt: 'Isometric+Split+Squat+Heel+Raise+Hold', svgType: 'ath_lunge_heel'
   },
   {
-    id: 'iso_wallsit_heel',
-    cat: 'iso',
-    name: 'Wandsitz mit Fersenheben',
+    id: 'iso_wallsit_heel', cat: 'iso', isNew: false,
+    name: 'Wandsitz mit Fersenheben', subname: 'Isometrie • Knie & Wade',
     unilateral: false,
     desc: 'Rücken flach an die Wand, Knie im 90°-Winkel. Hebe beide Fersen an, sodass du auf den Fußballen drückst, und halte.',
     tip: 'Hände nicht auf den Oberschenkeln abstützen! Macht deine Patellasehne und Waden extrem stark.',
     steps: ['1. 90° an die Wand', '2. Fersen anheben', '3. Ruhig atmen & halten'],
-    yt: 'Wall+Sit+Calf+Raise+Isometric+Hold',
-    svgType: 'ath_wallsit'
+    yt: 'Wall+Sit+Calf+Raise+Isometric+Hold', svgType: 'ath_wallsit'
   },
   {
-    id: 'iso_airplane',
-    cat: 'iso',
-    name: 'Standwaage (Single-Leg Airplane)',
+    id: 'iso_airplane', cat: 'iso', isNew: false,
+    name: 'Standwaage (Single-Leg Airplane)', subname: 'Isometrie & Balance • Einbeinig',
     unilateral: true,
     desc: 'Stehe auf einem Bein, neige den Oberkörper in die Waagerechte, strecke das hintere Bein nach hinten und richte dich kontrolliert wieder auf.',
     tip: 'Arme wie Flugzeugflügel zur Seite oder nach vorne strecken. Top für Sprunggelenk & hintere Kette!',
     steps: ['1. Standbein leicht beugen', '2. Oberkörper & Bein waagerecht', '3. Kontrolliert aufrichten'],
-    yt: 'Single+Leg+Romanian+Deadlift+Airplane+Balance',
-    svgType: 'ath_airplane'
+    yt: 'Single+Leg+Romanian+Deadlift+Airplane+Balance', svgType: 'ath_airplane'
   },
   {
-    id: 'iso_rev_plank',
-    cat: 'iso',
-    name: 'Reverse Plank (Umgekehrter Unterarm-/Stütz)',
+    id: 'iso_rev_plank', cat: 'iso', isNew: false,
+    name: 'Reverse Plank (Umgekehrter Stütz)', subname: 'Isometrie • Rückseite & Rumpf',
     unilateral: false,
     desc: 'Stütze dich rücklings auf den Händen ab, Beine gestreckt, und drücke die Hüfte hoch, bis dein Körper eine gerade Linie bildet.',
     tip: 'Po und Bauch fest anspannen – die Hüfte darf nicht durchhängen!',
     steps: ['1. Hände unter Schultern', '2. Hüfte hochdrücken', '3. Gerade Linie halten'],
-    yt: 'Reverse+Plank+Exercise+Form+Tutorial',
-    svgType: 'ath_revplank'
+    yt: 'Reverse+Plank+Exercise+Form+Tutorial', svgType: 'ath_revplank'
   },
   {
-    id: 'iso_squat_march',
-    cat: 'iso',
-    name: 'Athletik-Hockstand mit Bein-Lift',
+    id: 'iso_squat_march', cat: 'iso', isNew: false,
+    name: 'Athletik-Hockstand mit Bein-Lift', subname: 'Isometrie • Stabilität',
     unilateral: false,
     desc: 'Gehe in einen leichten Hockstand (Athletic Stance) und hebe abwechselnd einen Fuß für 2 Sekunden knapp vom Boden ab, ohne zu wackeln.',
     tip: 'Becken bleibt komplett ruhig! Trainiert die tiefe Stabilisationsmuskulatur für Zweikämpfe.',
     steps: ['1. Leichte Hocke einnehmen', '2. Ein Bein kurz anheben', '3. Ohne Wackeln wechseln'],
-    yt: 'Athletic+Stance+Single+Leg+Lift+Stability',
-    svgType: 'ath_squat'
+    yt: 'Athletic+Stance+Single+Leg+Lift+Stability', svgType: 'ath_squat'
   },
   {
-    id: 'iso_squats',
-    cat: 'iso',
-    name: 'Kniebeugen (Saubere Technik)',
+    id: 'iso_squats', cat: 'iso', isNew: false,
+    name: 'Kniebeugen (Saubere Technik)', subname: 'Kraft • Beine & Po',
     unilateral: false,
     desc: 'Füße schulterbreit, Po nach hinten unten schieben bis die Oberschenkel waagerecht sind, und kraftvoll wieder aufrichten.',
     tip: 'Knie zeigen immer in Richtung der Fußspitzen und fallen nicht nach innen.',
     steps: ['1. Brust stolz & aufrecht', '2. Tief absetzen', '3. Kraftvoll hochdrücken'],
-    yt: 'Bodyweight+Squat+Proper+Form+Kids+Athletes',
-    svgType: 'ath_squat'
+    yt: 'Bodyweight+Squat+Proper+Form+Kids+Athletes', svgType: 'ath_squat'
   },
   {
-    id: 'iso_kneel_squat',
-    cat: 'iso',
-    name: 'Knie-zu-Hocke (Surfer Get-Ups)',
+    id: 'iso_kneel_squat', cat: 'iso', isNew: false,
+    name: 'Knie-zu-Hocke (Surfer Get-Ups)', subname: 'Kraft & Mobilität • Beine',
     unilateral: false,
     desc: 'Starte auf den Knien. Stelle erst ein Bein auf, dann das andere in die 90°-Hocke – und gehe in derselben Reihenfolge wieder runter.',
     tip: 'Bleibe unten in der tiefen Hocke und stehe NICHT ganz auf! Nach der Hälfte die Startseite wechseln.',
     steps: ['1. Auf beiden Knien starten', '2. Rechts & links in 90°-Hocke', '3. Kontrolliert zurück auf Knie'],
-    yt: 'Kneeling+to+Squat+Exercise+Leg+Burner',
-    svgType: 'ath_kneel'
+    yt: 'Kneeling+to+Squat+Exercise+Leg+Burner', svgType: 'ath_kneel'
   },
   {
-    id: 'iso_calf_hold',
-    cat: 'iso',
-    name: 'Einbein-Zehenstand (Sprunggelenk-Schild)',
+    id: 'iso_calf_hold', cat: 'iso', isNew: false,
+    name: 'Einbein-Zehenstand (Sprunggelenk-Schild)', subname: 'Isometrie • Sprunggelenk',
     unilateral: true,
     desc: 'Stehe auf einem Bein, drücke dich maximal hoch auf den Fußballen und halte das Gleichgewicht ohne abzusetzen.',
     tip: 'Schützt vor Umknicken auf dem Platz! Halbzeit = Beinwechsel.',
     steps: ['1. Einbeinstand einnehmen', '2. Ferse maximal hoch', '3. Ruhig ausbalancieren'],
-    yt: 'Single+Leg+Calf+Raise+Isometric+Hold+Ankle',
-    svgType: 'ath_pogo'
+    yt: 'Single+Leg+Calf+Raise+Isometric+Hold+Ankle', svgType: 'ath_calf_hold'
   },
   {
-    id: 'iso_plank_tap',
-    cat: 'iso',
-    name: 'Unterarmstütz (Core-Panzer)',
+    id: 'iso_plank_tap', cat: 'iso', isNew: false,
+    name: 'Unterarmstütz (Core-Panzer)', subname: 'Isometrie • Rumpf',
     unilateral: false,
     desc: 'Halte den klassischen Unterarmstütz mit festem Bauch, angespanntem Po und geradem Rücken.',
     tip: 'Ein starker Rumpf sorgt dafür, dass du im Laufduell nicht weggedrückt wirst.',
     steps: ['1. Ellbogen unter Schultern', '2. Bauch & Po fest', '3. Ruhig weiteratmen'],
-    yt: 'Plank+Core+Exercise+Proper+Form',
-    svgType: 'ath_revplank'
+    yt: 'Plank+Core+Exercise+Proper+Form', svgType: 'ath_plank'
+  },
+  {
+    id: 'iso_horse_hold', cat: 'iso', isNew: true,
+    name: 'Sumo-Hocke / Reiter-Haltung (Horse Hold)', subname: 'Isometrie • Oberschenkel & Adduktoren',
+    unilateral: false,
+    desc: 'Stelle dich breit auf (Zehen leicht nach außen), gehe tief in die Hocke und halte die Position stabil wie ein Reiter.',
+    tip: 'Knie aktiv nach außen drücken – macht dich stabil wie ein Fels im Zweikampf!',
+    steps: ['1. Breiter Stand, Zehen außen', '2. Tief in die Hocke setzen', '3. Rücken gerade & halten'],
+    yt: 'Horse+Stance+Hold+Isometric+Squat+Legs', svgType: 'ath_horse_hold'
+  },
+  {
+    id: 'iso_copenhagen', cat: 'iso', isNew: true,
+    name: 'Kopenhagen-Seitstütz (Copenhagen Side Plank)', subname: 'Isometrie • Adduktoren & Rumpf',
+    unilateral: true,
+    desc: 'Seitstütz auf einem Unterarm: Das obere Bein liegt auf einem Stuhl/Sofa (oder hält in der Luft), das untere Bein schwebt darunter. Halbzeit = Seite wechseln.',
+    tip: 'Top-Schutz gegen Leisten- und Adduktorenprobleme im Fußball! Hüfte oben halten.',
+    steps: ['1. Seitstütz auf Ellbogen', '2. Oberes Bein auflegen/heben', '3. Hüfte hoch & halten'],
+    yt: 'Copenhagen+Side+Plank+Adductor+Strength', svgType: 'ath_copenhagen'
   },
 
-  // --- PLYOMETRIE & SPEED (11) ---
+  // --- PLYOMETRIE & SPEED (14: 11 Standard + 3 Neu) ---
   {
-    id: 'plyo_pogo',
-    cat: 'plyo',
-    name: 'Pogo Jumps (Beidbeinig)',
+    id: 'plyo_pogo', cat: 'plyo', isNew: false,
+    name: 'Pogo Jumps (Beidbeinig)', subname: 'Plyometrie • Sprunggelenk',
     unilateral: false,
     desc: 'Kurze, schnelle, federnde Sprünge auf der Stelle nur aus dem Sprunggelenk – Beine bleiben fast gestreckt.',
     tip: 'Bodenkontakt so kurz wie möglich – stell dir vor, der Boden ist heiße Lava!',
     steps: ['1. Auf Fußballen stehen', '2. Kurzer Bodenkontakt', '3. Hoch & federnd abspringen'],
-    yt: 'Pogo+Jumps+Plyometrics+Exercise+Tutorial',
-    svgType: 'ath_pogo'
+    yt: 'Pogo+Jumps+Plyometrics+Exercise+Tutorial', svgType: 'ath_pogo'
   },
   {
-    id: 'plyo_lat_pogo_2_side',
-    cat: 'plyo',
-    name: 'Lateral Pogos (Beidbeinig seitlich)',
+    id: 'plyo_lat_pogo_2_side', cat: 'plyo', isNew: false,
+    name: 'Lateral Pogos (Beidbeinig seitlich)', subname: 'Plyometrie • Seitwärts',
     unilateral: false,
     desc: 'Springe mit geschlossenen Füßen federnd wie ein Pogo-Stick über eine gedachte Linie links und rechts hin und her.',
     tip: 'Reaktive Sprunggelenke für blitzschnelle Richtungswechsel auf dem Platz.',
     steps: ['1. Über Linie nach rechts', '2. Sofort zurück nach links', '3. Nur Vorderfuß nutzt Boden'],
-    yt: 'Lateral+Pogo+Jumps+Two+Feet+Plyometrics',
-    svgType: 'ath_pogo_side'
+    yt: 'Lateral+Pogo+Jumps+Two+Feet+Plyometrics', svgType: 'ath_pogo_side'
   },
   {
-    id: 'plyo_lat_pogo_2_fb',
-    cat: 'plyo',
-    name: 'Pogos Vor & Zurück (Beidbeinig)',
+    id: 'plyo_lat_pogo_2_fb', cat: 'plyo', isNew: false,
+    name: 'Pogos Vor & Zurück (Beidbeinig)', subname: 'Plyometrie • Vor/Zurück',
     unilateral: false,
     desc: 'Springe mit beiden Füßen federnd über eine gedachte Linie vor und zurück – mit minimaler Bodenkontaktzeit.',
     tip: 'Oberkörper bleibt ruhig über der Linie, nur die Füße pendeln schnell vor und zurück.',
     steps: ['1. Schnell nach vorne springen', '2. Sofort zurückspringen', '3. Fersen berühren nie den Boden'],
-    yt: 'Forward+Backward+Line+Hops+Pogo+Jumps',
-    svgType: 'ath_pogo_fb'
+    yt: 'Forward+Backward+Line+Hops+Pogo+Jumps', svgType: 'ath_pogo_fb'
   },
   {
-    id: 'plyo_lat_pogo_1_side',
-    cat: 'plyo',
-    name: 'Lateral Pogos (Einbeinig seitlich)',
+    id: 'plyo_lat_pogo_1_side', cat: 'plyo', isNew: false,
+    name: 'Lateral Pogos (Einbeinig seitlich)', subname: 'Plyometrie • Einbeinig',
     unilateral: true,
     desc: 'Springe auf einem Bein federnd seitlich über eine gedachte Linie hin und her. Zur Halbzeit Bein wechseln.',
     tip: 'Knie bleibt stabil über dem Fuß – extrem stark für Antritt und Landekontrolle!',
     steps: ['1. Einbeinig seitlich hoppen', '2. Kurzer Bodenkontakt', '3. Halbzeit: Bein wechseln'],
-    yt: 'Single+Leg+Lateral+Pogo+Jumps+Plyometrics',
-    svgType: 'ath_pogo_side'
+    yt: 'Single+Leg+Lateral+Pogo+Jumps+Plyometrics', svgType: 'ath_pogo_side'
   },
   {
-    id: 'plyo_lat_pogo_1_fb',
-    cat: 'plyo',
-    name: 'Pogos Vor & Zurück (Einbeinig)',
+    id: 'plyo_lat_pogo_1_fb', cat: 'plyo', isNew: false,
+    name: 'Pogos Vor & Zurück (Einbeinig)', subname: 'Plyometrie • Einbeinig',
     unilateral: true,
     desc: 'Springe auf einem Bein schnell über eine gedachte Linie vor und zurück. Zur Halbzeit Bein wechseln.',
     tip: 'Arme aktiv zur Balance einsetzen und leise auf dem Fußballen landen.',
     steps: ['1. Einbeinig vor die Linie', '2. Sofort zurück hoppen', '3. Halbzeit: Bein wechseln'],
-    yt: 'Single+Leg+Forward+Backward+Pogo+Hops',
-    svgType: 'ath_pogo_fb'
+    yt: 'Single+Leg+Forward+Backward+Pogo+Hops', svgType: 'ath_pogo_fb'
   },
   {
-    id: 'plyo_lunge_forefoot',
-    cat: 'plyo',
-    name: 'Split-Squat Vorderfuß-Hops',
+    id: 'plyo_lunge_forefoot', cat: 'plyo', isNew: false,
+    name: 'Split-Squat Vorderfuß-Hops', subname: 'Plyometrie • Vorderfuß',
     unilateral: true,
     desc: 'Gehe in den Ausfallschritt: Das hintere Bein bleibt ruhig stehen, während nur der vordere Fußballen kleine explosive Sprünge macht.',
     tip: 'Vordere Ferse bleibt durchgehend in der Luft! Zur Halbzeit die Beinseite wechseln.',
     steps: ['1. Ausfallschritt einnehmen', '2. Vordere Ferse oben lassen', '3. Nur vorn federnd springen'],
-    yt: 'Split+Squat+Front+Foot+Pogo+Hops+Ankle',
-    svgType: 'ath_lunge_heel'
+    yt: 'Split+Squat+Front+Foot+Pogo+Hops+Ankle', svgType: 'ath_lunge_heel'
   },
   {
-    id: 'plyo_squat_jumps',
-    cat: 'plyo',
-    name: 'Kniebeugensprünge (Squat Jumps)',
+    id: 'plyo_squat_jumps', cat: 'plyo', isNew: false,
+    name: 'Kniebeugensprünge (Squat Jumps)', subname: 'Plyometrie • Explosivkraft',
     unilateral: false,
     desc: 'Gehe in die Kniebeuge, springe explosiv nach oben ab und lande wieder weich in der Kniebeuge.',
     tip: 'Lande wie ein Ninja! Feder die Landung sofort über Hüfte und Knie ab.',
     steps: ['1. Tief in die Kniebeuge', '2. Explosiv hochspringen', '3. Weich & leise landen'],
-    yt: 'Squat+Jumps+Plyometric+Form+Tutorial',
-    svgType: 'ath_squat'
+    yt: 'Squat+Jumps+Plyometric+Form+Tutorial', svgType: 'ath_squat'
   },
   {
-    id: 'plyo_lunge_switch',
-    cat: 'plyo',
-    name: 'Ausfallschrittsprünge (Seitenwechsel)',
+    id: 'plyo_lunge_switch', cat: 'plyo', isNew: false,
+    name: 'Ausfallschrittsprünge (Seitenwechsel)', subname: 'Plyometrie • Wechsel',
     unilateral: false,
     desc: 'Springe aus dem Ausfallschritt nach oben und wechsle in der Luft die Beine, sodass du im umgekehrten Ausfallschritt landest.',
     tip: 'Oberkörper aufrecht halten und Knie nicht hart auf den Boden aufschlagen lassen.',
     steps: ['1. Ausfallschritt starten', '2. In der Luft Beine tauschen', '3. Stabil abfedern'],
-    yt: 'Jumping+Lunges+Alternating+Plyometrics',
-    svgType: 'ath_lunge_heel'
+    yt: 'Jumping+Lunges+Alternating+Plyometrics', svgType: 'ath_lunge_heel'
   },
   {
-    id: 'plyo_lunge_knee',
-    cat: 'plyo',
-    name: 'Ausfallschritt-Sprung mit Kniehub',
+    id: 'plyo_lunge_knee', cat: 'plyo', isNew: false,
+    name: 'Ausfallschritt-Sprung mit Kniehub', subname: 'Plyometrie • Antritt',
     unilateral: true,
     desc: 'Starte im Ausfallschritt, drücke dich über das vordere Bein ab und ziehe das hintere Knie explosiv vorne hoch – dann zurück in den Ausfallschritt.',
     tip: 'Genau die Bewegung für deinen Sprint-Antritt! Halbzeit = Beinwechsel.',
     steps: ['1. Tiefer Ausfallschritt', '2. Hinteres Knie hochreißen', '3. Zurück in Ausgangsposition'],
-    yt: 'Reverse+Lunge+to+Knee+Drive+Hop+Exercise',
-    svgType: 'ath_lunge_knee'
+    yt: 'Reverse+Lunge+to+Knee+Drive+Hop+Exercise', svgType: 'ath_lunge_knee'
   },
   {
-    id: 'plyo_skater',
-    cat: 'plyo',
-    name: 'Seitliche Skatersprünge (mit Stopp)',
+    id: 'plyo_skater', cat: 'plyo', isNew: false,
+    name: 'Seitliche Skatersprünge (mit Stopp)', subname: 'Plyometrie • Abstoppen',
     unilateral: false,
     desc: 'Springe kräftig zur Seite auf ein Bein, lande komplett stabil (1 Sekunde einfrieren!) und springe dann auf das andere Bein zurück.',
     tip: 'Nicht umkippen bei der Landung! Trainiert Abstoppen und Richtungswechsel im Dribbling.',
     steps: ['1. Kräftig zur Seite springen', '2. Einbeinig stabil einfrieren', '3. Zurück zur anderen Seite'],
-    yt: 'Lateral+Skater+Jumps+Single+Leg+Landing',
-    svgType: 'ath_skater'
+    yt: 'Lateral+Skater+Jumps+Single+Leg+Landing', svgType: 'ath_skater'
   },
   {
-    id: 'plyo_burpees_jj',
-    cat: 'plyo',
-    name: 'Burpees & Hampelmann-Kombi',
+    id: 'plyo_burpees_jj', cat: 'plyo', isNew: false,
+    name: 'Burpees & Hampelmann-Kombi', subname: 'Plyometrie • Ganzkörper',
     unilateral: false,
     desc: 'Mache 2 schnelle Hampelmänner (Jumping Jacks) und direkt danach 1 sauberen Burpee (Liegestütz-Position + Strecksprung).',
     tip: 'Der ultimative Konditions-Booster für die letzten 10 Spielminuten!',
     steps: ['1. 2x Hampelmann', '2. Hände zum Boden & Stütz', '3. Hochspringen & wiederholen'],
-    yt: 'Burpees+and+Jumping+Jacks+Workout',
-    svgType: 'ath_jj'
+    yt: 'Burpees+and+Jumping+Jacks+Workout', svgType: 'ath_burpee'
+  },
+  {
+    id: 'plyo_tuck_10', cat: 'plyo', isNew: true,
+    name: 'Hocksprünge (mit 10 Zwischenhüpfern)', subname: 'Plyometrie • Knie hoch + 10x Mini-Hop',
+    unilateral: false,
+    desc: 'Mache 1 explosiven Hocksprung (Knie hoch zur Brust), danach 10 kleine, schnelle Zwischenhüpfer – und dann wieder 1 Hocksprung.',
+    tip: 'Die 10 Zwischenhüpfer halten dich auf dem Fußballen und bauen Reaktivkraft auf!',
+    steps: ['1. 1x Hocksprung (Knie hoch)', '2. 10x kleine Zwischenhüpfer', '3. Sofort nächster Hocksprung'],
+    yt: 'Tuck+Jumps+Plyometrics+Exercise+Tutorial', svgType: 'ath_tuck_10'
+  },
+  {
+    id: 'plyo_squat_split', cat: 'plyo', isNew: true,
+    name: 'Squat-Split-Jumps (Hocke ↔ Grätsche)', subname: 'Plyometrie • Beinarbeit',
+    unilateral: false,
+    desc: 'Springe im Rhythmus abwechselnd in eine enge Hocke und in eine breite Grätsch-Hocke (Squat Split).',
+    tip: 'Schnelle, leichte Füße – perfekt für flinke Beinarbeit im Pressing!',
+    steps: ['1. Enge Hocke', '2. Sprung in weite Grätsche', '3. Zurück in enge Hocke'],
+    yt: 'Squat+Split+Jumps+In+Out+Squat+Jumps', svgType: 'ath_squat_split'
+  },
+  {
+    id: 'plyo_squat_kick', cat: 'plyo', isNew: true,
+    name: 'Squat-Front-Kicks (Hocke + Frontkick)', subname: 'Plyometrie & Kraft • Beine',
+    unilateral: false,
+    desc: 'Gehe tief in die Kniebeuge und kicke beim Hochkommen abwechselnd mit links und rechts kontrolliert nach vorne.',
+    tip: 'Standbein leicht gebeugt lassen und Rumpf anspannen, damit du nicht nach hinten kippst.',
+    steps: ['1. Tief in die Kniebeuge', '2. Hochkommen & Frontkick', '3. Absetzen & andere Seite'],
+    yt: 'Squat+to+Front+Kick+Exercise+Form', svgType: 'ath_squat_kick'
+  },
+
+  // --- FITNESS & ATHLETIK (13 Neue Übungen - ohne Hanuman Daand) ---
+  {
+    id: 'fit_wallsprints', cat: 'fit', isNew: true,
+    name: 'Wand-Sprints (Wall Sprints)', subname: 'Fitness & Speed • Antrittswinkel',
+    unilateral: false,
+    desc: 'Stütze dich mit den Händen an einer stabilen Wand ab (Körper schräg nach vorne) und ziehe die Knie im schnellen Sprint-Wechsel hoch.',
+    tip: 'Genau der Körperwinkel für deinen ersten Antritt auf dem Platz! Knie zügig nach oben bringen.',
+    steps: ['1. Hände an Wand, Körper schräg', '2. Ein Knie schnell hochziehen', '3. Im Sprint-Tempo wechseln'],
+    yt: 'Wall+Sprints+Acceleration+Drill+Soccer', svgType: 'ath_wall_sprint'
+  },
+  {
+    id: 'fit_hipflexor_fig4', cat: 'fit', isNew: true,
+    name: 'Hüftbeuger / Figure-4 Hold', subname: 'Fitness & Mobilität • Hüfte',
+    unilateral: true,
+    desc: 'Lege dich auf den Rücken, stelle ein Bein an und lege den anderen Knöchel quer über das Knie („4er-Form“). Sanft halten, Halbzeit = Seite wechseln.',
+    tip: 'Löst verspannte Hüften nach langem Sitzen in der Schule und verbessert deine Schrittlänge!',
+    steps: ['1. Rückenlage, Bein anstellen', '2. Knöchel quer aufs Knie (4er)', '3. Ruhig atmen & halten'],
+    yt: 'Figure+4+Stretch+Hip+Mobility+Hold', svgType: 'ath_figure4'
+  },
+  {
+    id: 'fit_wall_push', cat: 'fit', isNew: true,
+    name: 'Einbeiniger Wand-Push (Single-Leg Wall Push)', subname: 'Fitness & Kraft • Sprungkraft/Druck',
+    unilateral: true,
+    desc: 'Drücke dich mit einem Fuß gegen eine stabile Wand oder stemme den Fuß kraftvoll gegen den Boden/Widerstand und halte die Spannung. Halbzeit = Beinwechsel.',
+    tip: 'Stärkt Gesäß, Oberschenkel und die Kraftübertragung beim Abdrücken.',
+    steps: ['1. Fuß sicher ansetzen', '2. Kraftvoll gegen Widerstand drücken', '3. Spannung halten & wechseln'],
+    yt: 'Single+Leg+Wall+Push+Isometric+Strength', svgType: 'ath_wall_push'
+  },
+  {
+    id: 'fit_90_90', cat: 'fit', isNew: true,
+    name: '90/90 Hüftrotationen (90/90 Hip Rotations)', subname: 'Fitness & Hüftbeweglichkeit',
+    unilateral: false,
+    desc: 'Sitze auf dem Boden, beide Beine im 90°-Winkel angewinkelt (eines vorn, eines zur Seite), und kippe beide Knie kontrolliert zur anderen Seite.',
+    tip: 'Oberkörper möglichst aufrecht halten – macht deine Hüfte super beweglich für Finten!',
+    steps: ['1. 90/90-Sitzposition', '2. Knie kontrolliert rüberkippen', '3. Zurück & flüssig wechseln'],
+    yt: '90+90+Hip+Switches+Mobility+Drill', svgType: 'ath_90_90'
+  },
+  {
+    id: 'fit_glute_bridge', cat: 'fit', isNew: true,
+    name: 'Glute Bridge (Hüftheben)', subname: 'Fitness • Po & hintere Kette',
+    unilateral: false,
+    desc: 'Liege auf dem Rücken, Füße aufgestellt. Drücke die Hüfte über das Gesäß nach oben, bis Oberschenkel und Oberkörper eine Linie bilden, und senke ab.',
+    tip: 'Oben kurz anspannen – ein starker Po ist der Motor für schnelles Laufen!',
+    steps: ['1. Rückenlage, Füße aufstellen', '2. Hüfte kraftvoll heben', '3. Langsam & kontrolliert senken'],
+    yt: 'Glute+Bridge+Exercise+Proper+Form', svgType: 'ath_glute_bridge'
+  },
+  {
+    id: 'fit_gb_heelwalk', cat: 'fit', isNew: true,
+    name: 'Glute Bridge mit Heel Walks', subname: 'Fitness • Oberschenkelrückseite',
+    unilateral: false,
+    desc: 'Halte die Hüfte oben in der Brücke und wandere mit kleinen Fersenschritten (Heel Walks) ein Stück nach vorne und wieder zurück.',
+    tip: 'Die Hüfte darf dabei nicht durchhängen – super für die hintere Oberschenkelmuskulatur (Hamstrings)!',
+    steps: ['1. Brücke oben halten', '2. Mit Fersen vor & zurück trippeln', '3. Hüfte bleibt oben'],
+    yt: 'Glute+Bridge+Heel+Walks+Hamstrings', svgType: 'ath_gb_heelwalk'
+  },
+  {
+    id: 'fit_gb_legraise', cat: 'fit', isNew: true,
+    name: 'Glute Bridge mit Beinheben (Leg Raises)', subname: 'Fitness • Einbein-Stabilität',
+    unilateral: true,
+    desc: 'Gehe in die Glute Bridge und hebe abwechselnd ein Bein gestreckt nach oben, ohne dass das Becken abkippt. Halbzeit = Seite wechseln.',
+    tip: 'Ruhiges Becken trotz einbeiniger Belastung – perfekt für Stabilität im Sprint.',
+    steps: ['1. Hüfte hochdrücken', '2. Ein Bein gestreckt heben', '3. Becken ruhig halten'],
+    yt: 'Single+Leg+Glute+Bridge+Raise+Tutorial', svgType: 'ath_gb_legraise'
+  },
+  {
+    id: 'fit_squat_knees_elbows', cat: 'fit', isNew: true,
+    name: 'Tiefe Hocke: Knie zum gegenüberliegenden Ellbogen', subname: 'Fitness • Hüftrotation & Rumpf',
+    unilateral: false,
+    desc: 'Gehe in die Hocke (Hände an die Schläfen/den Nacken) und ziehe abwechselnd ein Knie diagonal nach oben zum gegenüberliegenden Ellbogen, um die Hüftrotation zu trainieren.',
+    tip: 'Schön kontrolliert über Kreuz eindrehen (links ↔ rechts) – ideal für Drehbewegungen und Richtungswechsel auf dem Platz!',
+    steps: ['1. Hocke, Hände an den Kopf', '2. Knie diagonal zum anderen Ellbogen', '3. Flüssig über Kreuz wechseln'],
+    yt: 'Squat+Cross+Body+Knee+to+Elbow+Rotation', svgType: 'ath_cross_knee_elbow'
+  },
+  {
+    id: 'fit_mountain_climbers', cat: 'fit', isNew: true,
+    name: 'Mountain Climbers (Bergsteiger)', subname: 'Fitness • Ausdauer & Core',
+    unilateral: false,
+    desc: 'Stütze dich in der Liegestütz-Position ab und ziehe die Knie im schnellen Lauftempo abwechselnd nach vorne zur Brust.',
+    tip: 'Schultern bleiben über den Händen, Po nicht zu hoch in die Luft strecken!',
+    steps: ['1. Stützposition einnehmen', '2. Knie schnell zur Brust ziehen', '3. Gleichmäßiges Tempo halten'],
+    yt: 'Mountain+Climbers+Exercise+Form+Kids', svgType: 'ath_mountain_climbers'
+  },
+  {
+    id: 'fit_high_knees', cat: 'fit', isNew: true,
+    name: 'High Knees (Kniehebelauf auf der Stelle)', subname: 'Fitness • Lauf-Frequenz',
+    unilateral: false,
+    desc: 'Laufe auf der Stelle mit schnellen Schritten und ziehe die Knie bis auf Hüfthöhe hoch.',
+    tip: 'Arme im 90°-Winkel aktiv mitschwingen und auf den Fußballen bleiben.',
+    steps: ['1. Knie bis Hüfthöhe heben', '2. Arme aktiv mitschwingen', '3. Schnelle Frequenz halten'],
+    yt: 'High+Knees+Running+Drill+Soccer+Fitness', svgType: 'ath_high_knees'
+  },
+  {
+    id: 'fit_squat_toetaps', cat: 'fit', isNew: true,
+    name: 'Tiefe Hocke: Toe Taps (Fußspitzen-Tippen)', subname: 'Fitness • Koordination & Ausdauer',
+    unilateral: false,
+    desc: 'Bleibe in der tiefen Hocke/Athletik-Hocke und tippe abwechselnd schnell mit den Fußspitzen nach vorne/zur Seite auf den Boden.',
+    tip: 'Beine brennen, Kopf bleibt wach – super für die Kondition in der Schlussphase!',
+    steps: ['1. Tief in der Hocke bleiben', '2. Fußspitze schnell vortippen', '3. Sofort wechseln'],
+    yt: 'Squat+Toe+Taps+Cardio+Leg+Exercise', svgType: 'ath_squat'
+  },
+  {
+    id: 'fit_froggers', cat: 'fit', isNew: true,
+    name: 'Froggers (Frosch-Sprünge)', subname: 'Fitness • Explosivkraft & Ausdauer',
+    unilateral: false,
+    desc: 'Aus dem Liegestütz-Stütz mit beiden Füßen gleichzeitig nach vorne außen neben die Hände springen (Frosch) und wieder zurückspringen.',
+    tip: 'Landung außen neben den Händen – weich und kontrolliert wie ein Frosch!',
+    steps: ['1. Stützposition starten', '2. Füße außen neben Hände springen', '3. Zurück in den Stütz'],
+    yt: 'Froggers+Exercise+Burpee+Variation+Tutorial', svgType: 'ath_froggers'
+  },
+  {
+    id: 'fit_lateral_squat', cat: 'fit', isNew: true,
+    name: 'Seitliche Kniebeuge (Lateral Squat)', subname: 'Fitness • Seitwärtskraft & Hüfte',
+    unilateral: false,
+    desc: 'Mache einen großen Schritt zur Seite, setze dich auf dieser Seite tief in die Kniebeuge (anderes Bein gestreckt) und drücke dich zurück.',
+    tip: 'Wichtig für seitliche Bewegungen und Zweikämpfe auf dem Flügel!',
+    steps: ['1. Großer Schritt zur Seite', '2. Auf ein Bein tief setzen', '3. Kräftig zurückdrücken'],
+    yt: 'Lateral+Squat+Side+Lunge+Form+Tutorial', svgType: 'ath_lateral_squat'
   }
 ];
 
-// ==================== RANGSYSTEM ====================
+// ==================== RANGSYSTEM (12 RÄNGE) ====================
 const RANKS = [
-  { minXP: 0,    icon: '🥉', name: 'Kreisliga-Kicker',          club: 'Start-Level' },
-  { minXP: 100,  icon: '⚡', name: 'Bolzplatz-Juwel',           club: 'Nachwuchs-Talent' },
-  { minXP: 250,  icon: '🎯', name: 'Bezirks-Ballkünstler',      club: 'Stammspieler' },
-  { minXP: 450,  icon: '🔥', name: 'Nutmeg-Ninja à la Musiala', club: 'Dribbling-Chef' },
-  { minXP: 700,  icon: '🚀', name: 'Turbo-Flügel wie Lamine Yamal', club: 'Tempomacher' },
-  { minXP: 1000, icon: '🧠', name: 'Taktik-Fuchs à la Toni Kroos', club: 'Spielmacher' },
-  { minXP: 1400, icon: '🛡️', name: 'Abwehr-Boss wie Rüdiger',   club: 'Zweikampf-Monster' },
-  { minXP: 1900, icon: '👑', name: 'Champions-League-Star',     club: 'Weltklasse' },
-  { minXP: 2500, icon: '🐐', name: 'GOAT-Modus (Messi & CR7)', club: 'Legende' },
-  { minXP: 3200, icon: '🏆', name: 'Ballon d’Or Gewinner',      club: 'Maximales Level!' }
+  { minXP: 0,    icon: '🥉', name: 'Kreisliga-Kicker',                      club: 'Start-Level' },
+  { minXP: 100,  icon: '⚡', name: 'Bolzplatz-Juwel',                       club: 'Nachwuchs-Talent' },
+  { minXP: 250,  icon: '🎯', name: 'Bezirks-Ballkünstler',                  club: 'Stammspieler' },
+  { minXP: 450,  icon: '🔥', name: 'Nutmeg-Ninja à la Musiala',             club: 'Dribbling-Chef' },
+  { minXP: 700,  icon: '🚀', name: 'Turbo-Flügel wie Lamine Yamal',         club: 'Tempomacher' },
+  { minXP: 1000, icon: '🧠', name: 'Taktik-Fuchs à la Toni Kroos',          club: 'Spielmacher' },
+  { minXP: 1400, icon: '🛡️', name: 'Abwehr-Boss wie Rüdiger',               club: 'Zweikampf-Monster' },
+  { minXP: 1900, icon: '👑', name: 'Champions-League-Star',                 club: 'Weltklasse' },
+  { minXP: 2500, icon: '🐐', name: 'GOAT-Modus (Messi & CR7)',              club: 'Legende' },
+  { minXP: 3200, icon: '🏆', name: 'Ballon d’Or Gewinner',                  club: 'Weltfußballer' },
+  { minXP: 4000, icon: '🇧🇷', name: 'il Phenomeno 2.0',                     club: 'Unaufhaltbar' },
+  { minXP: 5000, icon: '💎', name: 'Fitter als deine Trainer in ihrer Prime', club: 'Maximales Level!' }
 ];
 
 // ==================== MOTIVATIONSSPRÜCHE ====================
@@ -829,9 +973,8 @@ const QUOTES = [
   "Absolute Maschine! Noch ein paar Einheiten und du wirst im 1-gegen-1 unaufhaltbar."
 ];
 
-// ==================== SVG ILLUSTRATIONEN ====================
+// ==================== INDIVIDUELLE SVG-ILLUSTRATIONEN ====================
 function getExerciseSVG(type) {
-  // 1. TOP-DOWN BALL MASTERY VIEWS
   if (type.startsWith('bm_')) {
     const pitchBg = `
       <rect x="10" y="10" width="240" height="145" rx="14" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
@@ -898,15 +1041,198 @@ function getExerciseSVG(type) {
     }
   }
 
-  // 2. ANATOMICAL ATHLETE ILLUSTRATIONS (ISOMETRIE & PLYOMETRIE)
-  const floor = `<line x1="30" y1="142" x2="230" y2="142" stroke="#334155" stroke-width="3" stroke-linecap="round"/>`;
-  
-  if (type === 'ath_pogo' || type === 'ath_pogo_side' || type === 'ath_pogo_fb') {
+  const floor = `<line x1="25" y1="142" x2="235" y2="142" stroke="#334155" stroke-width="3" stroke-linecap="round"/>`;
+
+  // Figure-4 Hold (Rückenlage auf Matte mit 4er-Beinposition)
+  if (type === 'ath_figure4') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <rect x="35" y="136" width="190" height="6" rx="3" fill="#1e293b"/>
+      <text x="130" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">Rückenlage • Bein als „4“ ablegen</text>
+      <circle cx="62" cy="126" r="10" fill="#fed7aa"/>
+      <line x1="72" y1="130" x2="142" y2="130" stroke="#ec4899" stroke-width="11" stroke-linecap="round"/>
+      <!-- Angestelltes Bein -->
+      <polyline points="142,130 168,86 196,134" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Quer abgelegter Knöchel (4er-Form) -->
+      <polyline points="142,126 122,96 168,94" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="142" y="72" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">4er-Form</text>
+    </svg>`;
+  }
+
+  // Copenhagen Side Plank (Seitstütz auf erhöhter Bank)
+  if (type === 'ath_copenhagen') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <rect x="172" y="106" width="46" height="36" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="195" y="128" fill="#e2e8f0" font-size="8" font-weight="bold" text-anchor="middle">Bank/Sofa</text>
+      <text x="130" y="24" fill="#c4b5fd" font-size="11" font-weight="bold" text-anchor="middle">Kopenhagen-Seitstütz (Adduktoren)</text>
+      <g class="anim-pulse">
+        <circle cx="68" cy="92" r="9" fill="#fed7aa"/>
+        <line x1="78" y1="100" x2="136" y2="104" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round"/>
+        <!-- Stützarm -->
+        <line x1="86" y1="104" x2="86" y2="140" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+        <!-- Oberes Bein auf Bank -->
+        <line x1="138" y1="104" x2="190" y2="104" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+        <!-- Unteres Bein schwebt -->
+        <line x1="138" y1="110" x2="178" y2="124" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+  }
+
+  // Glute Bridge & Varianten
+  if (type === 'ath_glute_bridge' || type === 'ath_gb_heelwalk' || type === 'ath_gb_legraise') {
+    const label = type === 'ath_gb_legraise' ? 'Brücke + Bein gestreckt hoch' : type === 'ath_gb_heelwalk' ? 'Brücke + mit Fersen trippeln' : 'Glute Bridge (Hüfte hochdrücken)';
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">${label}</text>
+      <circle cx="62" cy="126" r="9" fill="#fed7aa"/>
+      <line x1="72" y1="130" x2="132" y2="96" stroke="#ec4899" stroke-width="11" stroke-linecap="round"/>
+      <polyline points="132,96 174,102 184,136" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${type === 'ath_gb_legraise' ? `<line x1="132" y1="96" x2="178" y2="48" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>` : ''}
+      ${type === 'ath_gb_heelwalk' ? `<text x="184" y="156" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">↔ Fersen vor/zurück</text>` : ''}
+    </svg>`;
+  }
+
+  // Wall Sprints & Wall Push
+  if (type === 'ath_wall_sprint' || type === 'ath_wall_push') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <line x1="192" y1="22" x2="192" y2="142" stroke="#64748b" stroke-width="6"/>
+      <text x="108" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">${type === 'ath_wall_sprint' ? 'Wand-Sprints (Knie hoch!)' : 'Einbeiniger Wand-Push'}</text>
+      <g class="anim-pulse">
+        <circle cx="152" cy="54" r="9" fill="#fed7aa"/>
+        <line x1="146" y1="64" x2="112" y2="100" stroke="#ec4899" stroke-width="10" stroke-linecap="round"/>
+        <line x1="146" y1="68" x2="188" y2="74" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+        <line x1="112" y1="100" x2="88" y2="138" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+        <polyline points="112,100 144,96 136,126" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>`;
+  }
+
+  // Mountain Climbers
+  if (type === 'ath_mountain_climbers') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">Mountain Climbers (Knie zur Brust)</text>
+      <g class="anim-pulse">
+        <circle cx="176" cy="78" r="9" fill="#fed7aa"/>
+        <line x1="166" y1="84" x2="96" y2="108" stroke="#ec4899" stroke-width="10" stroke-linecap="round"/>
+        <line x1="162" y1="88" x2="162" y2="140" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+        <line x1="96" y1="108" x2="62" y2="138" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+        <polyline points="96,108 134,110 128,136" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>`;
+  }
+
+  // Froggers
+  if (type === 'ath_froggers') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">Froggers (Füße außen neben Hände)</text>
+      <g class="anim-hopx">
+        <circle cx="148" cy="82" r="9" fill="#fed7aa"/>
+        <line x1="142" y1="90" x2="106" y2="112" stroke="#ec4899" stroke-width="10" stroke-linecap="round"/>
+        <line x1="146" y1="94" x2="152" y2="140" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+        <polyline points="106,112 128,104 134,138" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>`;
+  }
+
+  // 90/90 Hüftrotationen
+  if (type === 'ath_90_90') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">90/90 Hüftrotationen (im Sitz)</text>
+      <circle cx="130" cy="60" r="10" fill="#fed7aa"/>
+      <rect x="120" y="72" width="20" height="34" rx="6" fill="#ec4899"/>
+      <polyline points="122,106 86,116 96,138" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="138,106 174,116 164,138" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="130" y="156" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">Knie kontrolliert ↔ links/rechts kippen</text>
+    </svg>`;
+  }
+
+  // Cross Knee to Elbow (Knie zum gegenüberliegenden Ellbogen!)
+  if (type === 'ath_cross_knee_elbow') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="22" fill="#f9a8d4" font-size="10.5" font-weight="bold" text-anchor="middle">Knie ↔ gegenüberliegender Ellbogen</text>
+      <g class="anim-pulse">
+        <circle cx="130" cy="48" r="10" fill="#fed7aa"/>
+        <rect x="120" y="60" width="20" height="32" rx="6" fill="#ec4899"/>
+        <!-- Rechter Ellbogen zieht diagonal Richtung linkes Knie -->
+        <polyline points="140,66 154,54 134,82" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Linkes Knie hochgezogen Richtung rechter Ellbogen -->
+        <polyline points="124,92 142,84 128,120" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Standbein -->
+        <line x1="136" y1="92" x2="146" y2="138" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+        <!-- Diagonale Rotationslinie -->
+        <line x1="112" y1="68" x2="152" y2="104" stroke="#fde047" stroke-width="2" stroke-dasharray="3 3"/>
+      </g>
+      <text x="130" y="156" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">Hüfte über Kreuz eindrehen</text>
+    </svg>`;
+  }
+
+  // Plank (Unterarmstütz)
+  if (type === 'ath_plank') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="26" fill="#c4b5fd" font-size="11" font-weight="bold" text-anchor="middle">Unterarmstütz – gerade Linie!</text>
+      <circle cx="72" cy="96" r="9" fill="#fed7aa"/>
+      <line x1="82" y1="104" x2="188" y2="128" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round"/>
+      <polyline points="88,108 82,138 104,138" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="188" y1="128" x2="196" y2="138" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  // Horse Hold (Breite Sumo-Hocke)
+  if (type === 'ath_horse_hold') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="24" fill="#c4b5fd" font-size="11" font-weight="bold" text-anchor="middle">Sumo-Hocke / Reiter-Haltung</text>
+      <circle cx="130" cy="54" r="10" fill="#fed7aa"/>
+      <rect x="120" y="66" width="20" height="32" rx="6" fill="#8b5cf6"/>
+      <polyline points="122,96 90,104 82,138" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="138,96 170,104 178,138" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  // Lateral Squat
+  if (type === 'ath_lateral_squat') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">Seitliche Kniebeuge (Lateral Squat)</text>
+      <circle cx="106" cy="56" r="10" fill="#fed7aa"/>
+      <rect x="96" y="68" width="20" height="32" rx="6" fill="#ec4899"/>
+      <polyline points="100,98 80,106 80,138" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="112" y1="98" x2="176" y2="138" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  // Squat Front Kick
+  if (type === 'ath_squat_kick') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="24" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">Kniebeuge + Frontkick</text>
+      <g class="anim-pulse">
+        <circle cx="118" cy="48" r="10" fill="#fed7aa"/>
+        <rect x="108" y="60" width="20" height="32" rx="6" fill="#f59e0b"/>
+        <line x1="114" y1="92" x2="112" y2="138" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+        <line x1="124" y1="92" x2="178" y2="86" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+  }
+
+  // Einbein-Zehenstand (Calf Hold)
+  if (type === 'ath_calf_hold') {
+    return `<svg viewBox="0 0 260 165">${floor}
+      <text x="130" y="24" fill="#c4b5fd" font-size="11" font-weight="bold" text-anchor="middle">Einbein-Zehenstand (Ferse maximal hoch)</text>
+      <circle cx="130" cy="44" r="10" fill="#fed7aa"/>
+      <rect x="120" y="56" width="20" height="32" rx="6" fill="#8b5cf6"/>
+      <line x1="128" y1="88" x2="128" y2="132" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+      <rect x="123" y="132" width="12" height="5" rx="2" fill="#f59e0b"/>
+      <polyline points="136,88 156,104 148,122" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  // Pogo / High Knees / Tuck 10
+  if (type === 'ath_pogo' || type === 'ath_pogo_side' || type === 'ath_pogo_fb' || type === 'ath_tuck_10' || type === 'ath_high_knees') {
     const animClass = type === 'ath_pogo_side' ? 'anim-hopx' : 'anim-bounce';
     const arrow = type === 'ath_pogo_side' 
       ? `<text x="130" y="24" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">⬅ Seitlich über Linie ➡</text><line x1="130" y1="130" x2="130" y2="152" stroke="#ef4444" stroke-width="2.5"/>`
       : type === 'ath_pogo_fb'
       ? `<text x="130" y="24" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">⬇ Vor & Zurück über Linie ⬆</text><line x1="80" y1="142" x2="180" y2="142" stroke="#ef4444" stroke-width="3"/>`
+      : type === 'ath_tuck_10'
+      ? `<text x="130" y="24" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">1× Hocksprung + 10× Mini-Hüpfer</text>`
+      : type === 'ath_high_knees'
+      ? `<text x="130" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">Kniehebelauf (High Knees)</text>`
       : `<text x="130" y="24" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">⬆ Schnelle Sprunggelenk-Sprünge</text>`;
     return `<svg viewBox="0 0 260 165">${floor}${arrow}
       <g class="${animClass}">
@@ -922,7 +1248,7 @@ function getExerciseSVG(type) {
   }
 
   if (type === 'ath_lunge_heel' || type === 'ath_lunge_knee') {
-    const label = type === 'ath_lunge_knee' ? 'Ausfallschritt ➔ Knie explosiv hoch!' : 'Vordere Ferse hoch (Fußballen)!';
+    const label = type === 'ath_lunge_knee' ? 'Knie / Schritt explosiv nach vorn!' : 'Vordere Ferse hoch (Fußballen)!';
     return `<svg viewBox="0 0 260 165">${floor}
       <text x="130" y="24" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">${label}</text>
       <g class="anim-pulse">
@@ -931,7 +1257,6 @@ function getExerciseSVG(type) {
         <polyline points="126,96 154,104 154,135" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         <polyline points="116,96 92,122 76,138" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="156" cy="138" r="4" fill="#f59e0b"/>
-        <text x="186" y="135" fill="#6ee7b7" font-size="9" font-weight="bold">Ferse hoch!</text>
       </g>
     </svg>`;
   }
@@ -962,7 +1287,7 @@ function getExerciseSVG(type) {
 
   if (type === 'ath_revplank') {
     return `<svg viewBox="0 0 260 165">${floor}
-      <text x="130" y="26" fill="#c4b5fd" font-size="11" font-weight="bold" text-anchor="middle">Hüfte hochdrücken – Gerade Linie!</text>
+      <text x="130" y="26" fill="#c4b5fd" font-size="11" font-weight="bold" text-anchor="middle">Reverse Plank – Hüfte hoch!</text>
       <circle cx="72" cy="84" r="9" fill="#fed7aa"/>
       <line x1="82" y1="90" x2="188" y2="136" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
       <line x1="92" y1="94" x2="86" y2="140" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
@@ -983,7 +1308,7 @@ function getExerciseSVG(type) {
 
   if (type === 'ath_skater') {
     return `<svg viewBox="0 0 260 165">${floor}
-      <text x="130" y="24" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">⬅ Seitlicher Skatersprung + Stopp ➡</text>
+      <text x="130" y="24" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">⬅ Seitlicher Skatersprung + STOPP ➡</text>
       <g class="anim-hopx">
         <circle cx="130" cy="52" r="10" fill="#fed7aa"/>
         <rect x="120" y="64" width="20" height="30" rx="6" fill="#f59e0b"/>
@@ -993,9 +1318,9 @@ function getExerciseSVG(type) {
     </svg>`;
   }
 
-  // Default: Squat / Jumping Jack
+  // Squat / Burpee / Squat-Split
   return `<svg viewBox="0 0 260 165">${floor}
-    <text x="130" y="24" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">Explosive Ganzkörper-Power</text>
+    <text x="130" y="24" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">${type === 'ath_burpee' ? '2× Hampelmann + 1× Burpee' : type === 'ath_squat_split' ? 'Enge Hocke ↔ Grätsch-Hocke' : 'Saubere Kniebeuge / Squat'}</text>
     <g class="anim-bounce">
       <circle cx="130" cy="48" r="10" fill="#fed7aa"/>
       <rect x="120" y="60" width="20" height="32" rx="6" fill="#10b981"/>
@@ -1009,6 +1334,7 @@ function getExerciseSVG(type) {
 
 // ==================== STATE & STORAGE ====================
 let config = {
+  mode: 'std', // 'std' = ohne Fitness Übungen | 'fit' = alle 48 Übungen
   durationMin: 10,
   workSec: 30,
   restSec: 15,
@@ -1052,7 +1378,6 @@ function updateHeaderAndRanks() {
     document.getElementById('xpFill').style.width = '100%';
   }
 
-  // Render Rank List
   const rankListEl = document.getElementById('rankList');
   rankListEl.innerHTML = RANKS.map(r => {
     const unlocked = stats.xp >= r.minXP;
@@ -1065,7 +1390,7 @@ function updateHeaderAndRanks() {
             <div style="font-size:0.74rem; color:var(--muted);">${r.club}</div>
           </div>
         </div>
-        <span class="tag ${unlocked ? 'tag-bm' : ''}" style="background:${unlocked ? 'rgba(16,185,129,0.2)' : '#1e293b'}; color:${unlocked ? '#6ee7b7' : '#94a3b8'};">
+        <span class="tag" style="background:${unlocked ? 'rgba(16,185,129,0.2)' : '#1e293b'}; color:${unlocked ? '#6ee7b7' : '#94a3b8'};">
           ${unlocked ? '✓ Freigeschaltet' : r.minXP + ' XP'}
         </span>
       </div>
@@ -1074,6 +1399,32 @@ function updateHeaderAndRanks() {
 }
 
 // ==================== WORKOUT BUILDER ====================
+function setMode(mode) {
+  config.mode = mode;
+  document.getElementById('modeStdBtn').classList.toggle('active', mode === 'std');
+  document.getElementById('modeFitBtn').classList.toggle('active', mode === 'fit');
+
+  const fitChip = document.getElementById('fitCatChip');
+  if (mode === 'std') {
+    fitChip.disabled = true;
+    fitChip.classList.add('disabled-chip');
+    fitChip.classList.remove('active');
+    config.cats = config.cats.filter(c => c !== 'fit');
+    if (config.cats.length === 0) {
+      config.cats = ['bm', 'iso', 'plyo'];
+      document.querySelectorAll('#catChips .chip:not(#fitCatChip)').forEach(c => c.classList.add('active'));
+    }
+  } else {
+    fitChip.disabled = false;
+    fitChip.classList.remove('disabled-chip');
+    if (!config.cats.includes('fit')) {
+      config.cats.push('fit');
+      fitChip.classList.add('active');
+    }
+  }
+  buildWorkout();
+}
+
 function selectPreset(min, work, rest, el) {
   document.querySelectorAll('.plan-box').forEach(b => b.classList.remove('selected'));
   el.classList.add('selected');
@@ -1100,8 +1451,9 @@ function setInt(work, rest, el) {
 }
 
 function toggleCat(cat, el) {
+  if (cat === 'fit' && config.mode === 'std') return;
   if (config.cats.includes(cat)) {
-    if (config.cats.length === 1) return; // Mindestens 1 Kategorie aktiv
+    if (config.cats.length === 1) return;
     config.cats = config.cats.filter(c => c !== cat);
     el.classList.remove('active');
   } else {
@@ -1120,12 +1472,22 @@ function syncConfigChips() {
   });
 }
 
+function getActivePool() {
+  let base = config.mode === 'std'
+    ? EXERCISES.filter(e => !e.isNew)
+    : EXERCISES;
+  let filtered = base.filter(e => config.cats.includes(e.cat));
+  if (filtered.length === 0) {
+    filtered = base.filter(e => e.cat !== 'bm');
+  }
+  return filtered;
+}
+
 function buildWorkout() {
-  const pool = EXERCISES.filter(e => config.cats.includes(e.cat));
+  const pool = getActivePool();
   const roundSec = config.workSec + config.restSec;
   const totalRounds = Math.max(3, Math.round((config.durationMin * 60) / roundSec));
 
-  // Fair mischen
   let shuffled = [...pool].sort(() => Math.random() - 0.5);
   currentWorkout = [];
   for (let i = 0; i < totalRounds; i++) {
@@ -1139,7 +1501,7 @@ function buildWorkout() {
 }
 
 function swapSingleExercise(index) {
-  const pool = EXERCISES.filter(e => config.cats.includes(e.cat) && e.id !== currentWorkout[index].id);
+  const pool = getActivePool().filter(e => e.id !== currentWorkout[index].id);
   if (pool.length > 0) {
     currentWorkout[index] = pool[Math.floor(Math.random() * pool.length)];
     renderWorkoutList();
@@ -1149,12 +1511,14 @@ function swapSingleExercise(index) {
 function catBadge(cat) {
   if (cat === 'bm') return '<span class="tag tag-bm">Ball Mastery</span>';
   if (cat === 'iso') return '<span class="tag tag-iso">Isometrie</span>';
+  if (cat === 'fit') return '<span class="tag tag-fit">Fitness & Athletik</span>';
   return '<span class="tag tag-plyo">Plyometrie</span>';
 }
 
 function renderWorkoutList() {
+  const modeLabel = config.mode === 'std' ? 'Standard-Modus (ohne Fitness)' : 'Fitness & Pro-Modus';
   document.getElementById('planSummaryText').textContent =
-    `${currentWorkout.length} Übungen • ${config.workSec}s Action / ${config.restSec}s Pause (~${config.durationMin} Min)`;
+    `${modeLabel} • ${currentWorkout.length} Übungen • ${config.workSec}s / ${config.restSec}s (~${config.durationMin} Min)`;
 
   const listEl = document.getElementById('workoutList');
   listEl.innerHTML = currentWorkout.map((ex, idx) => `
@@ -1163,7 +1527,11 @@ function renderWorkoutList() {
         <div class="wo-num">${idx + 1}</div>
         <div style="min-width:0;">
           <div class="wo-title">${ex.name}</div>
-          <div class="wo-cat">${catBadge(ex.cat)} ${ex.unilateral ? '• 🔄 Beide Seiten' : ''}</div>
+          <div class="wo-cat">
+            ${catBadge(ex.cat)}
+            ${ex.isNew ? '<span class="tag tag-new">NEU</span>' : ''}
+            ${ex.unilateral ? '<span>• 🔄 Beide Seiten</span>' : ''}
+          </div>
         </div>
       </div>
       <button class="btn btn-ghost btn-sm" title="Übung tauschen" onclick="swapSingleExercise(${idx})">🎲</button>
@@ -1173,13 +1541,16 @@ function renderWorkoutList() {
 
 // ==================== ÜBUNGSKATALOG ====================
 function filterCatalog(cat, el) {
-  document.querySelectorAll('#tab-catalog .chip').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('#catalogFilterRow .chip').forEach(c => c.classList.remove('active'));
   el.classList.add('active');
   renderCatalog(cat);
 }
 
 function renderCatalog(filter = 'all') {
-  const items = filter === 'all' ? EXERCISES : EXERCISES.filter(e => e.cat === filter);
+  let items = EXERCISES;
+  if (filter === 'new') items = EXERCISES.filter(e => e.isNew);
+  else if (filter !== 'all') items = EXERCISES.filter(e => e.cat === filter);
+
   const grid = document.getElementById('catalogGrid');
 
   grid.innerHTML = items.map(ex => `
@@ -1187,14 +1558,18 @@ function renderCatalog(filter = 'all') {
       <div class="ex-vis">${getExerciseSVG(ex.svgType)}</div>
       <div class="ex-body">
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            ${catBadge(ex.cat)}
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; gap:4px; align-items:center;">
+              ${catBadge(ex.cat)}
+              ${ex.isNew ? '<span class="tag tag-new">NEU</span>' : ''}
+            </div>
             ${ex.unilateral ? '<span style="font-size:0.7rem; color:#fcd34d; font-weight:700;">🔄 Beidseitig</span>' : ''}
           </div>
           <div class="ex-name">${ex.name}</div>
+          <div class="ex-subname">${ex.subname}</div>
           <div class="ex-desc">${ex.desc}</div>
           <div class="bm-steps">
-            ${ex.steps.map(s => `<div class="bm-step"><b>Schritt</b>${s}</div>`).join('')}
+            ${ex.steps.map(s => `<div class="bm-step"><b>Ablauf</b>${s}</div>`).join('')}
           </div>
           <div class="ex-tip">💡 ${ex.tip}</div>
         </div>
@@ -1310,7 +1685,6 @@ function tickTimer() {
   timeLeft--;
 
   const step = timerQueue[timerIdx];
-  // Halbzeit-Signal bei einbeinigen Übungen
   if (step.phase === 'work' && step.ex.unilateral && timeLeft === Math.floor(step.duration / 2)) {
     document.getElementById('switchAlert').style.display = 'block';
     playBeep(780, 0.15);
@@ -1366,7 +1740,8 @@ function completeTimerSession() {
   setTimeout(() => playBeep(880, 0.15), 160);
   setTimeout(() => playBeep(1100, 0.35), 320);
 
-  const earnedXP = isSingleTestMode ? 15 : config.durationMin * 12;
+  const bonus = config.mode === 'fit' ? 14 : 12;
+  const earnedXP = isSingleTestMode ? 15 : config.durationMin * bonus;
   if (!isSingleTestMode) {
     stats.workouts += 1;
     stats.minutes += config.durationMin;
