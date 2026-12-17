@@ -937,17 +937,17 @@ const EXERCISES = [
 
 // ==================== RANGSYSTEM (12 RÄNGE) ====================
 const RANKS = [
-  { minXP: 0,    icon: '🥉', name: 'Kreisliga-Kicker',                      club: 'Start-Level' },
-  { minXP: 100,  icon: '⚡', name: 'Bolzplatz-Juwel',                       club: 'Nachwuchs-Talent' },
-  { minXP: 250,  icon: '🎯', name: 'Bezirks-Ballkünstler',                  club: 'Stammspieler' },
-  { minXP: 450,  icon: '🔥', name: 'Nutmeg-Ninja à la Musiala',             club: 'Dribbling-Chef' },
-  { minXP: 700,  icon: '🚀', name: 'Turbo-Flügel wie Lamine Yamal',         club: 'Tempomacher' },
-  { minXP: 1000, icon: '🧠', name: 'Taktik-Fuchs à la Toni Kroos',          club: 'Spielmacher' },
-  { minXP: 1400, icon: '🛡️', name: 'Abwehr-Boss wie Rüdiger',               club: 'Zweikampf-Monster' },
-  { minXP: 1900, icon: '👑', name: 'Champions-League-Star',                 club: 'Weltklasse' },
-  { minXP: 2500, icon: '🐐', name: 'GOAT-Modus (Messi & CR7)',              club: 'Legende' },
-  { minXP: 3200, icon: '🏆', name: 'Ballon d’Or Gewinner',                  club: 'Weltfußballer' },
-  { minXP: 4000, icon: '🇧🇷', name: 'il Phenomeno 2.0',                     club: 'Unaufhaltbar' },
+  { minXP: 0,    icon: '🥉', name: 'Kreisliga-Kicker',                        club: 'Start-Level' },
+  { minXP: 100,  icon: '⚡', name: 'Bolzplatz-Juwel',                         club: 'Nachwuchs-Talent' },
+  { minXP: 250,  icon: '🎯', name: 'Bezirks-Ballkünstler',                    club: 'Stammspieler' },
+  { minXP: 450,  icon: '🔥', name: 'Nutmeg-Ninja',                            club: 'Dribbling-Chef' },
+  { minXP: 700,  icon: '🚀', name: 'Turbo-Flügel',                            club: 'Tempomacher' },
+  { minXP: 1000, icon: '🧠', name: 'Taktik-Fuchs',                            club: 'Spielmacher' },
+  { minXP: 1400, icon: '🛡️', name: 'Abwehr-Boss',                             club: 'Zweikampf-Monster' },
+  { minXP: 1900, icon: '👑', name: 'Champions-League-Star',                   club: 'Weltklasse' },
+  { minXP: 2500, icon: '🐐', name: 'GOAT-Modus',                              club: 'Legende' },
+  { minXP: 3200, icon: '🏆', name: 'Ballon d’Or Gewinner',                    club: 'Weltfußballer' },
+  { minXP: 4000, icon: '🇧🇷', name: 'il Phenomeno 2.0',                        club: 'Unaufhaltbar' },
   { minXP: 5000, icon: '💎', name: 'Fitter als deine Trainer in ihrer Prime', club: 'Maximales Level!' }
 ];
 
@@ -1050,9 +1050,7 @@ function getExerciseSVG(type) {
       <text x="130" y="24" fill="#f9a8d4" font-size="11" font-weight="bold" text-anchor="middle">Rückenlage • Bein als „4“ ablegen</text>
       <circle cx="62" cy="126" r="10" fill="#fed7aa"/>
       <line x1="72" y1="130" x2="142" y2="130" stroke="#ec4899" stroke-width="11" stroke-linecap="round"/>
-      <!-- Angestelltes Bein -->
       <polyline points="142,130 168,86 196,134" fill="none" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Quer abgelegter Knöchel (4er-Form) -->
       <polyline points="142,126 122,96 168,94" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="142" y="72" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">4er-Form</text>
     </svg>`;
@@ -1067,11 +1065,8 @@ function getExerciseSVG(type) {
       <g class="anim-pulse">
         <circle cx="68" cy="92" r="9" fill="#fed7aa"/>
         <line x1="78" y1="100" x2="136" y2="104" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round"/>
-        <!-- Stützarm -->
         <line x1="86" y1="104" x2="86" y2="140" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
-        <!-- Oberes Bein auf Bank -->
         <line x1="138" y1="104" x2="190" y2="104" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-        <!-- Unteres Bein schwebt -->
         <line x1="138" y1="110" x2="178" y2="124" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
       </g>
     </svg>`;
@@ -1151,13 +1146,9 @@ function getExerciseSVG(type) {
       <g class="anim-pulse">
         <circle cx="130" cy="48" r="10" fill="#fed7aa"/>
         <rect x="120" y="60" width="20" height="32" rx="6" fill="#ec4899"/>
-        <!-- Rechter Ellbogen zieht diagonal Richtung linkes Knie -->
         <polyline points="140,66 154,54 134,82" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Linkes Knie hochgezogen Richtung rechter Ellbogen -->
         <polyline points="124,92 142,84 128,120" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Standbein -->
         <line x1="136" y1="92" x2="146" y2="138" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
-        <!-- Diagonale Rotationslinie -->
         <line x1="112" y1="68" x2="152" y2="104" stroke="#fde047" stroke-width="2" stroke-dasharray="3 3"/>
       </g>
       <text x="130" y="156" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">Hüfte über Kreuz eindrehen</text>
